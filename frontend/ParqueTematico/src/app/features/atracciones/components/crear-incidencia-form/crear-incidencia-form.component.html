@@ -1,0 +1,30 @@
+<form (ngSubmit)="crearIncidencia()" class="form-crear-incidencia">
+
+    @if(creacionExitosa()){
+    <app-exito mensaje="Incidencia creada con éxito."></app-exito>
+    <app-boton label="Volver al detalle de la atracción" color="primary" (click)="redirigirAtraccion()"></app-boton>
+    }
+    @else{
+
+    <app-form-text label="Nombre de la incidencia" placeholder="Ingresá el nombre" [(value)]="incidencia.nombre"
+        name="nombre" [required]="true"></app-form-text>
+
+
+    <app-form-descripcion-text label="Descripción" placeholder="Describe la incidencia..."
+        [(value)]="incidencia.descripcion" name="descripcion" [required]="true">
+    </app-form-descripcion-text>
+
+    @if (error()) {
+    <app-error [mensaje]="error"></app-error>
+    }
+    @if (estaCargando()) {
+    <app-cargando [mensaje]="'Cargando...'"></app-cargando>
+    }
+    <div class="botones">
+        <app-boton label="Cancelar" color="accent" (click)="redirigirAtraccion()" [disabled]="estaCargando()">
+        </app-boton>
+        <app-boton label="Crear Incidencia" color="primary" type="submit" [disabled]="estaCargando()">
+        </app-boton>
+    </div>
+    }
+</form>

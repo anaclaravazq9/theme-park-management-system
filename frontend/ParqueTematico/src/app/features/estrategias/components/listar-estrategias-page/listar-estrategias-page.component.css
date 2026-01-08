@@ -1,0 +1,167 @@
+.estrategias-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.estrategia-activa-section {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.estrategia-activa-card {
+  background: linear-gradient(135deg, rgba(25, 118, 210, 0.08) 0%, rgba(25, 118, 210, 0.04) 100%);
+  border-left: 4px solid #1976d2;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(16, 24, 40, 0.08);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.active-icon {
+  color: #1976d2;
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.estrategia-activa-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.strategy-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1976d2;
+  background-color: rgba(25, 118, 210, 0.1);
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.strategy-description {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.sin-estrategia {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 152, 0, 0.8);
+}
+
+.sin-estrategia mat-icon {
+  color: #ff9800;
+}
+
+.estrategias-disponibles-section {
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  margin: 0 0 16px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.estrategias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.estrategia-card {
+  padding: 20px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.estrategia-card:hover {
+  box-shadow: 0 4px 16px rgba(16, 24, 40, 0.12);
+  transform: translateY(-2px);
+}
+
+.estrategia-card.activa {
+  border-color: #4caf50;
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.08) 0%, rgba(76, 175, 80, 0.04) 100%);
+}
+
+.estrategia-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.estrategia-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.estrategia-nombre {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.badge-activa {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #4caf50;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  width: fit-content;
+}
+
+.badge-activa mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.estrategia-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.estrategia-actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 110px;
+} 
+
+.exito {
+  margin-bottom: -5%;
+  margin-top: -3%;
+}

@@ -1,0 +1,9 @@
+<div class="info-item" [class.highlight]="highlight" [class.full-width]="fullWidth">
+  <mat-icon class="info-icon">{{ icon }}</mat-icon>
+  <div class="info-details">
+    <span class="info-label">{{ label }}</span>
+    <div class="info-value">
+      <ng-content></ng-content>
+    </div>
+  </div>
+</div>

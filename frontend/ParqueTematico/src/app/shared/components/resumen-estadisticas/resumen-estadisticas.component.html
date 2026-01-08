@@ -1,0 +1,7 @@
+<div class="total-resumen">
+    @for (stat of estadisticas; track stat.label) {
+    <p>{{ stat.label }}:
+        <strong [class.color-especial]="stat.colorEspecial">{{ stat.valor }}</strong>
+    </p>
+    }
+</div>

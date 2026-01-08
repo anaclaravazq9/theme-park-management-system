@@ -1,0 +1,12 @@
+<mat-form-field appearance="outline" class="control">
+  <mat-label>{{ label }}</mat-label>
+  <input matInput
+         type="number"
+         [name]="name"
+         [(ngModel)]="value"
+         (ngModelChange)="valueChange.emit($event)"
+         [required]="required"
+         [min]="min"
+         [max]="max"
+         [step]="step">
+</mat-form-field>

@@ -1,0 +1,34 @@
+<form (submit)="crearRecompensa()" class="form-autoregistro">
+
+    @if(creacionExitosa()){
+    <app-exito mensaje="Recompensa creada con éxito."></app-exito>
+    }
+
+    <app-form-text label="Nombre de la recompensa" placeholder="Ingresá el nombre" [(value)]="recompensa.nombre" name="nombre"
+        [required]="true"></app-form-text>
+
+    <app-form-descripcion-text label="Descripción" placeholder="Describe la recompensa..."
+        [(value)]="recompensa.descripcion" name="descripcion" [required]="true" [rows]="2">
+    </app-form-descripcion-text>
+
+    <app-form-number label="Costo en puntos" placeholder="Puntos necesarios" [(value)]="recompensa.costoPuntos" name="costoPuntos"
+        [required]="true" [min]="1">
+    </app-form-number>
+
+    <app-form-number label="Cantidad disponible" placeholder="Stock inicial" [(value)]="recompensa.cantidadDisponible"
+        name="cantidadDisponible" [required]="true" [min]="1">
+    </app-form-number>
+
+    <app-membresia-select [(valor)]="recompensa.nivelMembresiaRequerido!" [admiteNingunaOpcion]="true" [label]="'Nivel de membresía requerido'"></app-membresia-select>
+
+    @if (error()) {
+    <app-error [mensaje]="error"></app-error>
+    }
+    @if (estaCargando()) {
+    <app-cargando [mensaje]="'Cargando...'"></app-cargando>
+    }
+    <div class="botones">
+        <app-boton label="Crear Recompensa" color="primary" type="submit" [disabled]="estaCargando()">
+        </app-boton>
+    </div>
+</form>

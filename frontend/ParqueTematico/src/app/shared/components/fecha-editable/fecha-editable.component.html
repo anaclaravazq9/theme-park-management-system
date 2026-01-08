@@ -1,0 +1,32 @@
+<div class="item-editable">
+  <div class="item-header">
+    <span class="label">{{ label }}</span>
+
+    @if (editable && !editando) {
+    <button mat-icon-button color="primary" (click)="editar()">
+      <mat-icon>edit</mat-icon>
+    </button>
+    }
+  </div>
+
+  @if (!editando) {
+  <span class="value">{{ value ? (value | date:'dd/MM/yyyy') : '—'  }}</span>
+  } @else {
+  <div class="edit-area">
+    <app-form-date 
+      [value]="valorTemporal" 
+      (valueChange)="valorTemporal = $event"
+      [required]="true"
+      [readonly]="true">
+    </app-form-date>
+    <div class="edit-buttons">
+      <button mat-icon-button color="primary" (click)="guardar()">
+        <mat-icon>check</mat-icon>
+      </button>
+      <button mat-icon-button color="warn" (click)="cancelar()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+  }
+</div>

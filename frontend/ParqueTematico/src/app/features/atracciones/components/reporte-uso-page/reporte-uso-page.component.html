@@ -1,0 +1,36 @@
+<div class="page-container">
+    <app-titulo-page titulo="Reporte de uso de Atracciones"
+        subtitulo="Visualizá el reporte de uso de las atracciones del parque entre dos fechas"
+        [sinIcono]="true">
+    </app-titulo-page>
+
+    <div class="content-wrapper">
+        @if (error()) {
+        <app-error [mensaje]="error"></app-error>
+        }
+        <mat-card class="filters-card">
+            <form (ngSubmit)="generarReporte()" class="filters-form">
+                <div class="date-inputs">
+                    <app-form-date label="Fecha de inicio del reporte (opcional)" name="fechaInicio"
+                        [(value)]="fechaInicio" [required]="false">
+                    </app-form-date>
+
+                    <app-form-date label="Fecha de fin del reporte (opcional)" name="fechaFin" [(value)]="fechaFin"
+                        [required]="false">
+                    </app-form-date>
+                </div>
+
+                <app-boton label="Generar Reporte" color="primary" type="submit" [disabled]="estaCargando()">
+                </app-boton>
+            </form>
+        </mat-card>
+
+        @if (estaCargando()) {
+        <app-cargando></app-cargando>
+        }
+
+        @if (!estaCargando() && !error() && reporte() !== null) {
+        <app-tabla-reporte-uso [reporte]="reporte()!"></app-tabla-reporte-uso>
+        }
+    </div>
+</div>

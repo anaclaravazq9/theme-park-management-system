@@ -1,0 +1,19 @@
+<mat-form-field appearance="outline" class="w-full">
+    @if(estaCargando()){
+    <app-cargando></app-cargando>
+    }
+    <mat-label>{{label}}</mat-label>
+    <mat-select [(ngModel)]="seleccionadas" [multiple]="multiple" (ngModelChange)="seleccionadasChange.emit($event)">
+        @if(atracciones().length === 0){
+        <mat-option disabled>No hay atracciones disponibles</mat-option>
+        }
+        @else {
+        <mat-option *ngFor="let atraccion of atracciones()" [value]="atraccion.id">
+            {{ atraccion.nombre }}
+        </mat-option>
+        }
+        @if(error()){
+        <app-error [mensaje]="error"></app-error>
+        }
+    </mat-select>
+</mat-form-field>

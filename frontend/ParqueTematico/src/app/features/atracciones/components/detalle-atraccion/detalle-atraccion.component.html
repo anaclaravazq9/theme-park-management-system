@@ -1,0 +1,43 @@
+<div class="detalle-atraccion-page">
+    @if(!atraccion() && !estaCargando() && !error() && !eliminacionExitosa()){
+    <app-vacio-mensaje mensaje="La atracción solicitada no existe"></app-vacio-mensaje>
+    }
+
+    @else{
+    @if(eliminacionExitosa() && !estaCargando()){
+    <app-exito mensaje="La atracción se eliminó con éxito."></app-exito>
+    <app-boton label="Volver" (click)="volver()"></app-boton>
+    }
+
+    @else if (estaCargando()) {
+    <app-cargando></app-cargando>
+    }
+
+    @else{
+    @if (error() && !estaCargando()) {
+    <app-error [mensaje]="error"></app-error>
+    }
+
+    <div class="header-actions">
+        <button mat-icon-button class="volver-btn" (click)="volver()">
+            <mat-icon>arrow_back</mat-icon>
+        </button>
+    </div>
+
+    @if(esAdministrador()){
+    <div class="action-buttons">
+        <button mat-icon-button class="editar-btn" (click)="redirigirEdicion()">
+            <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button class="eliminar-btn" (click)="eliminarAtraccion()">
+            <mat-icon>delete</mat-icon>
+        </button>
+    </div>
+    }
+    <app-atraccion-card [atraccion]="atraccion()!" [mostrarDetalleBoton]="false"
+        [mostrarIncidenciasWarning]="false"></app-atraccion-card>
+    }
+
+    <app-lista-incidencias [atraccion]="atraccion"></app-lista-incidencias>
+    }
+</div>

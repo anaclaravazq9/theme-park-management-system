@@ -1,0 +1,56 @@
+<div class="canjear-container">
+  @if(estaCargando()){
+  <app-cargando></app-cargando>
+  }
+
+  @if(!estaCargando() && recompensas().length === 0){
+  <app-vacio-mensaje mensaje="No hay recompensas disponibles para canjear en este momento"></app-vacio-mensaje>
+  }
+
+  @if(!estaCargando() && recompensas().length > 0){
+  <div class="recompensas-lista">
+    <div class="titulo-section">
+      <app-titulo-page titulo="Canjear Recompensa" subtitulo="Seleccioná una recompensa para canjear"
+        icono="card_giftcard"></app-titulo-page>
+    </div>
+
+    @if(canjeExitoso()){
+    <app-exito mensaje="¡Recompensa canjeada exitosamente!"></app-exito>
+    }
+
+    @if(error()){
+    <app-error [mensaje]="error"></app-error>
+    }
+
+    @if(errorCanje()){
+    <app-error [mensaje]="errorCanje"></app-error>
+    }
+
+    <mat-radio-group [(ngModel)]="recompensaSeleccionada" class="recompensas-radio-group">
+      @for(recompensa of recompensas(); track recompensa.id){
+      <mat-card class="recompensa-card" [class.selected]="recompensaSeleccionada === recompensa.id">
+        <mat-radio-button [value]="recompensa.id" class="radio-button">
+          <div class="recompensa-info">
+            <h3>{{ recompensa.nombre }}</h3>
+            <p class="descripcion">{{ recompensa.descripcion }}</p>
+            <div class="detalles">
+              <span class="costo"> {{ recompensa.costoPuntos }} puntos</span>
+              <span class="disponible"> {{ recompensa.cantidadDisponible }} disponibles</span>
+              @if(recompensa.nivelMembresiaRequerido){
+              <span class="nivel"><mat-icon class="estrella">star</mat-icon> {{ recompensa.nivelMembresiaRequerido | formatearMembresia }}</span>
+              }
+            </div>
+          </div>
+        </mat-radio-button>
+      </mat-card>
+      }
+    </mat-radio-group>
+  </div>
+
+  <div class="botones">
+    <app-boton label="Canjear" color="primary" (click)="canjear()"
+      [disabled]="estaCargandoCanje() || !recompensaSeleccionada">
+    </app-boton>
+  </div>
+  }
+</div>

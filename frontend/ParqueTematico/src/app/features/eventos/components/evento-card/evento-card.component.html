@@ -1,0 +1,50 @@
+<mat-expansion-panel class="evento-card">
+    <mat-expansion-panel-header class="evento-header">
+        <mat-panel-title class="header-content">
+            <div class="evento-title-section">
+                <h3 class="evento-titulo">{{ evento.nombre }}</h3>
+                <span class="evento-estado" [class.disponible]="!eventoFinalizado()" [class.finalizado]="eventoFinalizado()">
+                    <mat-icon>{{ eventoFinalizado() ? 'event_busy' : 'check_circle' }}</mat-icon>
+                    {{ eventoFinalizado() ? 'Finalizado' : 'Activo' }}
+                </span>
+            </div>
+        </mat-panel-title>
+        @if(administrador && eventoNoComenzo()) {
+        <mat-panel-description>
+            <button mat-icon-button color="warn" class="delete-btn" (click)="eliminar.emit(evento.id); $event.stopPropagation()">
+                <mat-icon>delete</mat-icon>
+            </button>
+        </mat-panel-description>
+        }
+    </mat-expansion-panel-header>
+
+    <div class="evento-content">
+        <div class="info-grid">
+            <app-info-item icon="schedule" label="Inicio">
+                {{ evento.fechaInicio | date:'dd/MM/yyyy HH:mm' }}
+            </app-info-item>
+
+            <app-info-item icon="event_available" label="Fin">
+                {{ evento.fechaFin | date:'dd/MM/yyyy HH:mm' }}
+            </app-info-item>
+
+            <app-info-item icon="groups" label="Aforo">
+                {{ evento.aforo }}
+            </app-info-item>
+
+            @if(eventoNoComenzo()) {
+            <app-info-item icon="person_add" label="Cupos disponibles" [highlight]="true">
+                {{ evento.cuposDisponibles }}
+            </app-info-item>
+            }
+
+            <app-info-item icon="payments" label="Costo adicional">
+                ${{ evento.costoAdicional }}
+            </app-info-item>
+
+            <app-info-item icon="attractions" label="Atracciones incluidas" [fullWidth]="true">
+                {{ obtenerAtracciones() }}
+            </app-info-item>
+        </div>
+    </div>
+</mat-expansion-panel>

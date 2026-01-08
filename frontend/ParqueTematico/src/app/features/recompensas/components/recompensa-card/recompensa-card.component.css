@@ -1,0 +1,98 @@
+.recompensa-card {
+  margin-bottom: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.recompensa-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+  transform: translateY(-2px);
+}
+
+.recompensa-card ::ng-deep .mat-expansion-panel-header {
+  padding: 20px 24px !important;
+  height: auto !important;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  width: 100%;
+}
+
+.recompensa-title-section {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.recompensa-icon {
+  font-size: 40px;
+  width: 40px;
+  height: 40px;
+}
+
+.recompensa-titulo {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.recompensa-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  width: fit-content;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background-color: rgba(0, 0, 0, 0.08);
+  color: #d2336d;
+}
+
+.recompensa-estado mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.recompensa-content {
+  padding: 24px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.info-grid ::ng-deep app-info-item {
+  display: contents;
+}
+
+.info-grid ::ng-deep .info-item.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Colores específicos para cada tipo de item */
+.info-grid ::ng-deep .item-puntos .info-icon {
+  color: #ffc107; /* Amarillo para las estrellas/puntos */
+}
+
+.info-grid ::ng-deep .item-cantidad .info-icon {
+  color: #2196f3; /* Azul para cantidad */
+}
+
+.info-grid ::ng-deep .item-membresia .info-icon {
+  color: #9c27b0; /* Violeta para membresía */
+}

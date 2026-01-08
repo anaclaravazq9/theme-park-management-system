@@ -1,0 +1,16 @@
+button {
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 15px;
+  width: 100%; 
+  margin-top: 3%;
+  gap: 8px; 
+  margin-bottom: 5%;
+}
+
+mat-icon {
+  font-size: 20px;
+}

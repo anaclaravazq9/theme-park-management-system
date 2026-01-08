@@ -1,0 +1,13 @@
+using Dominio;
+
+namespace WebAPI.DTOs.Response;
+
+public class CrearAtraccionResponse(Atraccion atraccion)
+{
+    public int Id { get; } = atraccion.Id;
+    public string Nombre { get; } = atraccion.Nombre;
+    public string TipoDeAtraccion { get; } = atraccion.TipoDeAtraccion.ToString();
+    public int EdadMinima { get; } = atraccion.EdadMinima;
+    public int CapacidadMaxima { get; } = atraccion.CapacidadMaxima;
+    public string Descripcion { get; } = atraccion.Descripcion;
+}

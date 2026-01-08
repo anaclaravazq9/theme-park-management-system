@@ -1,0 +1,8 @@
+<mat-form-field appearance="outline" class="w-full">
+    <mat-label>{{label}}</mat-label>
+    <textarea matInput placeholder="{{placeholder}}" [(ngModel)]="value" [required]="required"
+        (ngModelChange)="valueChange.emit($event)" name=name maxlength=maxLength rows=rows #descripcionInput></textarea>
+    @if(conMaximo){
+    <mat-hint align="end">{{ descripcionInput.value.length || 0 }}/{{ maxLength }} caracteres</mat-hint>
+    }
+</mat-form-field>

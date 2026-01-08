@@ -1,0 +1,23 @@
+<form (ngSubmit)="editarAtraccion()" class="form-editar-atraccion">
+
+    @if(edicionExitosa()){
+    <app-exito mensaje="Atracción editada con éxito."></app-exito>
+    <app-boton label="Volver al detalle de la atraccion" color="primary" (click)="redirigirAtraccion()"></app-boton>
+    }
+    @else{
+    <app-form-atraccion [(atraccion)]="atraccionEditada"></app-form-atraccion>
+
+    @if (error()) {
+    <app-error [mensaje]="error"></app-error>
+    }
+    @if (estaCargando()) {
+    <app-cargando [mensaje]="'Cargando...'"></app-cargando>
+    }
+    <div class="botones">
+        <app-boton label="Cancelar" color="accent" (click)="redirigirAtraccion()" [disabled]="estaCargando()">
+        </app-boton>
+        <app-boton label="Guardar" color="primary" type="submit" [disabled]="estaCargando()">
+        </app-boton>
+    </div>
+    }
+</form>

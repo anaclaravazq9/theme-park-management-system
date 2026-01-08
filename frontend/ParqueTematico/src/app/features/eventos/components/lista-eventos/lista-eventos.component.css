@@ -1,0 +1,39 @@
+.lista-eventos-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;             
+  padding: 1rem;          
+  max-width: 1300px;       
+  margin: 0 auto;         
+}
+
+.lista-eventos-container mat-accordion {
+  width: 100%;
+}
+
+.lista-eventos-container app-card-evento {
+  width: 100%;
+  display: block;
+}
+
+.lista-eventos-container app-error,
+.lista-eventos-container app-exito {
+  align-self: stretch;
+  display: flex;            
+  width: 100%;    
+  max-width: 1300px;          
+  box-sizing: border-box;   
+  margin-bottom: 0%;      
+  margin-top:1%;
+  justify-content: center;
+}
+
+.lista-eventos-container app-vacio-mensaje{
+  margin-top: -5%;
+}
+
+.exito {
+  margin-bottom: -3%;
+  margin-top: -3%;
+}
+

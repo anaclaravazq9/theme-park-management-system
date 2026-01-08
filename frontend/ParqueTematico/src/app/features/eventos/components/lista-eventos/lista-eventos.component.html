@@ -1,0 +1,28 @@
+<div class="lista-eventos-container">
+  <app-toggle [checked]="noFinalizados" [label]="'Mostrar solo eventos activos'" (cambio)="toggleFiltrado()"></app-toggle>
+
+  @if(eliminacionExitosa()){
+    <div class="exito">
+    <app-exito mensaje="Evento eliminado exitosamente"></app-exito>
+    </div>
+  }
+
+  @if(eventos().length == 0 && !estaCargando() && !error()){
+    <app-vacio-mensaje mensaje="No hay eventos disponibles"></app-vacio-mensaje>
+  }
+
+  <mat-accordion>
+    @if(estaCargando()){
+      <app-cargando></app-cargando>
+    }
+    @if(error()){
+      <app-error [mensaje]="error"></app-error>
+    }
+    <app-card-evento *ngFor="let evento of eventos()"
+                     [evento]="evento"
+                     [administrador]="administradorLogueado()"
+                     [fechaHoraActual]="fechaHoraActual()"
+                     (eliminar)="eliminarEvento($event)">
+    </app-card-evento>
+  </mat-accordion>
+</div>

@@ -1,0 +1,49 @@
+<div class="tabla-reporte">
+@if (reporte.length > 0) {
+  <mat-card class="table-card">
+    <div class="table-header">
+      <mat-icon class="header-icon">summarize</mat-icon>
+      <h3>Resultados del Reporte</h3>
+      <span class="total-count">{{ reporte.length }} {{ reporte.length === 1 ? 'atracción' : 'atracciones' }}</span>
+    </div>
+
+    <div class="table-container">
+      <table mat-table [dataSource]="reporteOrdenado" matSort (matSortChange)="ordenarReporte($event)" class="reporte-table">
+        <ng-container matColumnDef="nombreAtraccion">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            <div class="header-cell">
+              <mat-icon>attractions</mat-icon>
+              <span>Atracción</span>
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let item" class="nombre-cell">
+            {{ item.nombreAtraccion }}
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="cantidadVisitas">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            <div class="header-cell">
+              <mat-icon>people</mat-icon>
+              <span>Visitas</span>
+            </div>
+          </th>
+          <td mat-cell *matCellDef="let item" class="visitas-cell">
+            <div class="visitas-badge">
+              <span class="count">{{ item.cantidadVisitas }}</span>
+              <span class="label">{{ item.cantidadVisitas === 1 ? 'visita' : 'visitas' }}</span>
+            </div>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnas;" class="table-row"></tr>
+      </table>
+    </div>
+  </mat-card>
+} @else {
+  <app-vacio-mensaje 
+    mensaje="No hay datos disponibles" 
+    icono="assessment"
+    subtitulo="Verificá que hayan atracciones registradas en el sistema">
+  </app-vacio-mensaje>
+}
+</div>

@@ -1,0 +1,6 @@
+<button mat-flat-button [color]="color" [type]="type" [disabled]="disabled" (click)="click.emit()">
+    @if(icon){
+    <mat-icon>{{ icon }}</mat-icon>
+    }
+    <span>{{ label }}</span>
+</button>

@@ -1,0 +1,26 @@
+<form class="form-atraccion-base">
+    <app-form-text label="Nombre de la atracción" placeholder="Ingresá el nombre" [(value)]="atraccion.nombre"
+        name="nombre" [required]="true"></app-form-text>
+
+    <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Tipo de atracción</mat-label>
+        <mat-select [(value)]="atraccion.tipoDeAtraccion" (selectionChange)="atraccion.tipoDeAtraccion = $event.value">
+            <mat-option value="MontanaRusa">Montaña rusa</mat-option>
+            <mat-option value="Simulador">Simulador</mat-option>
+            <mat-option value="Espectaculo">Espectáculo</mat-option>
+            <mat-option value="ZonaInteractiva">Zona Interactiva</mat-option>
+        </mat-select>
+    </mat-form-field>
+
+    <app-form-number label="Edad mínima" placeholder="Edad mínima para ingresar a la atracción"
+        [(value)]="atraccion.edadMinima" name="edadMinima" [required]="true" [min]="0">
+    </app-form-number>
+
+    <app-form-number label="Capacidad máxima" placeholder="Capacidad máxima de la atracción"
+        [(value)]="atraccion.capacidadMaxima" name="capacidadMaxima" [required]="true" [min]="1">
+    </app-form-number>
+
+    <app-form-descripcion-text label="Descripción (opcional)" placeholder="Describe la atracción..."
+        [(value)]="atraccion.descripcion" name="descripcion" [conMaximo]="true" [maxLength]="500">
+    </app-form-descripcion-text>
+</form>

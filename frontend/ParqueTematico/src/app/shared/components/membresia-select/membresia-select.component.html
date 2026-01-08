@@ -1,0 +1,11 @@
+<mat-form-field appearance="outline" class="w-full">
+    <mat-label>{{label}}</mat-label>
+    <mat-select [(value)]="valor" (selectionChange)="valorChange.emit($event.value)">
+        @if(admiteNingunaOpcion){
+        <mat-option value="">Ninguna</mat-option>
+        }
+        <mat-option value="Estandar">Estándar</mat-option>
+        <mat-option value="Premium">Premium</mat-option>
+        <mat-option value="Vip">VIP</mat-option>
+    </mat-select>
+</mat-form-field>

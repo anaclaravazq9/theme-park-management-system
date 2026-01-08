@@ -1,0 +1,42 @@
+<mat-card class="atraccion-card" appearance="outlined">
+            <mat-card-header>
+                <div class="card-header-content">
+                    <mat-icon class="atraccion-icon">{{ obtenerIconoTipo(atraccion.tipoDeAtraccion) }}</mat-icon>
+                    <div class="header-text">
+                        <mat-card-title class="atraccion-nombre">{{ atraccion.nombre }}</mat-card-title>
+                        <mat-card-subtitle>{{ atraccion.tipoDeAtraccion | formatearTipoAtraccion }}</mat-card-subtitle>
+                    </div>
+                </div>
+            </mat-card-header>
+
+            <mat-card-content>
+                <p class="descripcion">{{ atraccion.descripcion }}</p>
+
+                <div class="info-chips">
+                    <mat-chip class="info-chip">
+                        <mat-icon>escalator_warning</mat-icon>
+                        Edad mínima: {{ atraccion.edadMinima }} años
+                    </mat-chip>
+
+                    <mat-chip class="info-chip">
+                        <mat-icon>groups</mat-icon>
+                        Capacidad: {{ atraccion.capacidadLibre }}/{{ atraccion.capacidadMaxima }}
+                    </mat-chip>
+
+                    @if(tieneIncidenciasActivas() && mostrarIncidenciasWarning){
+                    <mat-chip class="incidencia-chip">
+                        <mat-icon>warning</mat-icon>
+                        Tiene incidencia(s) activa(s)
+                    </mat-chip>
+                    }
+                </div>
+            </mat-card-content>
+            @if(esAdministrador() && mostrarDetalleBoton){
+            <mat-card-actions>
+                <div class="ver-detalle" (click)="verDetalle(atraccion)">
+                    <span>Ver detalles</span>
+                    <mat-icon>arrow_forward</mat-icon>
+                </div>
+            </mat-card-actions>
+            }
+        </mat-card>

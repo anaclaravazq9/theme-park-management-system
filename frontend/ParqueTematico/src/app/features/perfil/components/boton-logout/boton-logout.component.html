@@ -1,0 +1,7 @@
+<app-boton (click)="logout()" color="primary" label="Cerrar sesión"></app-boton>
+@if (estaCargando()) {
+    <app-cargando></app-cargando>
+}
+@if (error()) {
+    <app-error [mensaje]="error"></app-error>
+}

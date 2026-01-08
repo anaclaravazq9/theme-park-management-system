@@ -1,0 +1,36 @@
+<form (submit)="crearEvento()" class="form-crear-evento">
+
+    @if(creacionExitosa()){
+    <app-exito mensaje="Evento creado con éxito."></app-exito>
+    }
+
+    <app-form-text label="Nombre del evento" placeholder="Ingresá el nombre" [(value)]="evento.nombre" name="nombre"
+        [required]="true"></app-form-text>
+
+    <app-form-date label="Fecha y hora de inicio" [(value)]="evento.fechaInicio" name="fechaInicio" [required]="true" [conHora]="true">
+    </app-form-date>
+
+    <app-form-number label="Aforo" placeholder="Cantidad máxima de asistentes" [(value)]="evento.aforo" name="aforo"
+        [required]="true" [min]="1">
+    </app-form-number>
+
+    <app-form-number label="Costo adicional" placeholder="Costo extra" [(value)]="evento.costoAdicional"
+        name="costoAdicional" [required]="true" [min]="0">
+    </app-form-number>
+
+    <app-selector-atracciones [label]="'Atracciones incluidas'" [multiple]="true"
+        [(seleccionadas)]="evento.atraccionesIncluidas"></app-selector-atracciones>
+
+    @if (error()) {
+    <app-error [mensaje]="error"></app-error>
+    }
+    @if (estaCargando()) {
+    <app-cargando [mensaje]="'Cargando...'"></app-cargando>
+    }
+    <div class="botones">
+        <app-boton label="Cancelar" color="accent" (click)="redirigirEventos()" [disabled]="estaCargando()">
+                </app-boton>
+    <app-boton label="Crear Evento" color="primary" type="submit" [disabled]="estaCargando()">
+    </app-boton>
+    </div>
+</form>

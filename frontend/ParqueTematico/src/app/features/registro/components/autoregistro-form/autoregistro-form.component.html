@@ -1,0 +1,40 @@
+<div class="page-wrapper">
+    <mat-card class="autoregistro-card" appearance="raised">
+        <div class="card-header">
+            <h1 class="card-title"><mat-icon>how_to_reg</mat-icon>Registrarse</h1>
+            <p class="card-subtitle">Ingresá tus datos para comenzar a visitar el parque</p>
+        </div>
+
+        <form (ngSubmit)="submit()" class="form-autoregistro">
+
+            @if(registroExitoso()){
+            <mat-card class="exito-box" appearance="outlined">
+                <mat-icon color="primary">check_circle</mat-icon>
+                <span class="mensaje">
+                    Usuario registrado con éxito.
+                    <a routerLink="/login">Haz click aquí para ingresar.</a>
+                </span>
+            </mat-card>
+            }
+
+            <app-form-registro-base [usuario]="usuario"></app-form-registro-base>
+
+            <app-form-date label="Fecha de nacimiento" [(value)]="usuario.fechaNacimiento" name="fechaNacimiento"
+                [required]="true">
+            </app-form-date>
+
+            @if (error()) {
+            <app-error [mensaje]="error"></app-error>
+            }
+            @if (estaCargando()) {
+            <app-cargando [mensaje]="'Cargando...'"></app-cargando>
+            }
+
+            <div class="botones">
+                <app-boton label="Cancelar" color="accent" (click)="redirigirLogin()"
+                    [disabled]="estaCargando()"></app-boton>
+                <app-boton label="Registrarse" color="primary" type="submit" [disabled]="estaCargando()"></app-boton>
+            </div>
+        </form>
+    </mat-card>
+</div>

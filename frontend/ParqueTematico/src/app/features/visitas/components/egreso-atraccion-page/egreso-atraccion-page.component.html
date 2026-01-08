@@ -1,0 +1,118 @@
+<div class="page-container">
+  <div class="content-wrapper">
+    <mat-card class="main-card">
+      <app-titulo-page titulo="Egresar de Atracción" subtitulo="Seleccioná una atracción e ingresa el código de acceso para salir" [sinIcono]="true"></app-titulo-page>
+
+      @if (!operacionExitosa()) {
+        <form (ngSubmit)="egresarAtraccion()" class="form-container">
+          
+          <!-- Selector de tipo de acceso --> 
+          <app-toggle-tipo-acceso [esTicket]="esTicket" (tipoAccesoChange)="onTipoAccesoChange($event)"></app-toggle-tipo-acceso>
+
+          <!-- Selector de atracción -->
+          @if (errorAtracciones()) {
+            <div class="error-state">
+              <mat-icon>error</mat-icon>
+              <h3>Error al cargar atracciones</h3>
+              <p>{{ errorAtracciones() }}</p>
+              <app-boton 
+                label="Reintentar" 
+                tipo="primary"
+                (click)="servicioVisitas.cargarAtracciones()">
+              </app-boton>
+            </div>
+          } @else if (!estaCargandoAtracciones() && atracciones().length === 0) {
+            <div class="empty-state">
+              <mat-icon>info</mat-icon>
+              <h3>No hay atracciones disponibles</h3>
+              <p>Actualmente no hay atracciones operativas en el sistema. Por favor, contacta al administrador.</p>
+            </div>
+          } @else {
+            <mat-form-field appearance="outline" class="control">
+              <mat-label>Selecciona una atracción</mat-label>
+              <mat-select [(ngModel)]="atraccionSeleccionada" name="atraccion" required>
+                @if (estaCargandoAtracciones()) {
+                  <mat-option disabled>Cargando atracciones...</mat-option>
+                } @else {
+                  @if (atracciones().length === 0) {
+                    <mat-option disabled>No hay atracciones operativas disponibles</mat-option>
+                  } @else {
+                    @for (atraccion of atracciones(); track atraccion.id) {
+                      <mat-option [value]="atraccion.id">
+                        {{ atraccion.nombre }}
+                        <span class="atraccion-info"> - {{ atraccion.tipoDeAtraccion | formatearTipoAtraccion }}</span>
+                        <span class="capacidad-info"> ({{ atraccion.capacidadLibre }}/{{ atraccion.capacidadMaxima }} disponibles)</span>
+                      </mat-option>
+                    }
+                  }
+                }
+              </mat-select>
+              @if (errorAtracciones()) {
+                <app-error [mensaje]="errorAtracciones"></app-error>
+              }
+            </mat-form-field>
+          }
+
+          @if (atracciones().length > 0) {
+            <!-- Input para código de acceso -->
+            <mat-form-field appearance="outline" class="control">
+              <mat-label>{{ getInputLabel() }}</mat-label>
+              <input 
+                matInput 
+                [(ngModel)]="codigoAcceso"
+                name="codigo"
+                [placeholder]="getPlaceholder()"
+                required
+              />
+              <mat-icon matPrefix>{{ esTicket ? 'qr_code' : 'fingerprint' }}</mat-icon>
+            </mat-form-field>
+
+            @if (error()) {
+              <app-error [mensaje]="error"></app-error>
+            }
+
+            @if (estaCargando()) {
+              <app-cargando mensaje="Procesando egreso..."></app-cargando>
+            }
+
+            <div class="actions">
+              <app-boton 
+                label="Egresar de Atracción" 
+                color="accent" 
+                type="submit"
+                [disabled]="!atraccionSeleccionada || !codigoAcceso.trim() || estaCargando() || estaCargandoAtracciones()">
+              </app-boton>
+            </div>
+          }
+        </form>
+      }
+
+      <!-- Resultado exitoso -->
+      @if (operacionExitosa()) {
+        <div class="success-container">
+          <div class="success-icon">
+            <mat-icon color="accent">exit_to_app</mat-icon>
+          </div>
+          <h2>¡Egreso Exitoso!</h2>
+          @if (mensaje()) {
+            <p class="success-message">{{ mensaje() }}</p>
+          }
+          
+          <div class="success-actions">
+            <app-boton 
+              label="Nuevo Egreso" 
+              color="accent" 
+              (click)="nuevaOperacion()">
+            </app-boton>
+            
+            <app-boton 
+              label="Volver al inicio" 
+              color="warn" 
+              (click)="volverAMenu()">
+            </app-boton>
+          </div>
+        </div>
+      }
+    </mat-card>
+  </div>
+</div>

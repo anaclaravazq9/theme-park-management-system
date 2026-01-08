@@ -1,0 +1,49 @@
+<div class="ranking-container">
+  <app-titulo-page 
+    titulo="Ranking Diario" 
+    subtitulo="Los visitantes con más puntos acumulados en el día" 
+    icono="emoji_events">
+  </app-titulo-page>
+
+  @if(estaCargando()){
+    <app-cargando></app-cargando>
+  }
+
+  @if(error()){
+    <app-error [mensaje]="error"></app-error>
+  }
+
+  @if(ranking() && !estaCargando() && !error()){
+    @if(ranking()!.ranking.length === 0){
+      <app-vacio-mensaje mensaje="No hay usuarios en el ranking aún"></app-vacio-mensaje>
+    } @else {
+      <!-- Podio Top 3 -->
+      @if(top3.length > 0){
+        <div class="podio-container">
+          <div class="podio">
+            <!-- Segundo lugar -->
+            @if(top3.length >= 2){
+              <app-podio-posicion [usuario]="top3[1]" [posicion]="2"></app-podio-posicion>
+            }
+
+            <!-- Primer lugar -->
+            <app-podio-posicion [usuario]="top3[0]" [posicion]="1"></app-podio-posicion>
+
+            <!-- Tercer lugar -->
+            @if(top3.length >= 3){
+              <app-podio-posicion [usuario]="top3[2]" [posicion]="3"></app-podio-posicion>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- Tabla con el resto del ranking -->
+      @if(ranking()!.ranking.length > 3){
+        <div class="resto-ranking">
+          <h2>Resto del Ranking</h2>
+          <app-tabla-generica [configuracion]="configuracionTabla"></app-tabla-generica>
+        </div>
+      }
+    }
+  }
+</div>

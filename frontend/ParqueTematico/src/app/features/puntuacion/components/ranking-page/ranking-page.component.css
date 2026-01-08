@@ -1,0 +1,49 @@
+.ranking-container {
+  max-width: 1200px;
+  margin: 0.5rem auto 2rem;
+  padding: 2rem;
+}
+
+.podio-container {
+  margin: 3rem 0;
+  padding: 2rem;
+  background: linear-gradient(135deg, #fafbfc 0%, #f0f4f8 100%);
+  border-radius: 16px;
+  border: 1px solid #e1e8ed;
+}
+
+.podio {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.resto-ranking {
+  margin-top: 3rem;
+}
+
+.resto-ranking h2 {
+  font-size: 1.5rem;
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .podio {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .podio-posicion {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .pedestal {
+    height: 80px !important;
+  }
+}

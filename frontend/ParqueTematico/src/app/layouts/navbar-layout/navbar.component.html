@@ -1,0 +1,109 @@
+<mat-toolbar color="primary" class="navbar">
+  <!-- LOGO clickeable -->
+  <button mat-button class="logo" routerLink="/inicio">
+    🎢 Parque Virtual
+  </button>
+
+  <!-- SEPARADOR IZQ-DER -->
+  <span class="spacer"></span>
+
+  <!-- ATRACCIONES -->
+  @if(administradorLogueado() || operadorLogueado() || visitanteLogueado()){
+  <button mat-button [matMenuTriggerFor]="menuAtracciones">Atracciones</button>
+  <mat-menu #menuAtracciones="matMenu">
+    <button mat-menu-item routerLink="/atracciones">
+      @if(administradorLogueado() || operadorLogueado()){
+      Gestionar atracciones
+      } @else {
+      Ver atracciones
+      }
+    </button>
+    @if(administradorLogueado()){
+    <button mat-menu-item routerLink="/atracciones/crear">Crear atracción</button>
+    <button mat-menu-item routerLink="/atracciones/reporte-uso">Reporte de uso</button>
+    }
+    @if(operadorLogueado()){
+    <button mat-menu-item routerLink="/atracciones/consultar-aforo">Consultar aforo</button>
+    }
+  </mat-menu>
+  }
+
+  <!-- EVENTOS -->
+  @if(administradorLogueado() || visitanteLogueado()){
+  <button mat-button [matMenuTriggerFor]="menuEventos">Eventos especiales</button>
+  <mat-menu #menuEventos="matMenu">
+    @if(administradorLogueado() || visitanteLogueado()){
+    <button mat-menu-item routerLink="eventos">Ver eventos especiales</button>
+    }
+    @if(administradorLogueado()){
+    <button mat-menu-item routerLink="eventos/crear">Crear evento especial</button>
+    }
+  </mat-menu>
+  }
+
+  <!-- USUARIOS -->
+  @if(administradorLogueado()){
+  <button mat-button [matMenuTriggerFor]="menuUsuarios">Usuarios</button>
+  <mat-menu #menuUsuarios="matMenu">
+    <button mat-menu-item routerLink="usuarios/crear">Crear usuario</button>
+  </mat-menu>
+  }
+
+  <!-- ESTRATEGIAS -->
+  @if(administradorLogueado()){
+  <button mat-button routerLink="/estrategias">Estrategias Disponibles</button>
+  }
+
+  <!-- TICKETS -->
+  @if(visitanteLogueado()){
+  <button mat-button [matMenuTriggerFor]="menuTickets">Tickets</button>
+  <mat-menu #menuTickets="matMenu">
+    <button mat-menu-item routerLink="/tickets/vigentes">Listar vigentes</button>
+    <button mat-menu-item routerLink="/tickets">Listar todos</button>
+    <button mat-menu-item routerLink="/tickets/comprar-general">Comprar ticket general</button>
+    <button mat-menu-item routerLink="/tickets/comprar-especial">Comprar ticket especial</button>
+  </mat-menu>
+  }
+
+  <!-- RECOMPENSAS -->
+  @if(administradorLogueado() || operadorLogueado() || visitanteLogueado()){
+  <button mat-button [matMenuTriggerFor]="menuRecompensas">Recompensas</button>
+  <mat-menu #menuRecompensas="matMenu">
+    @if(visitanteLogueado() || operadorLogueado() || administradorLogueado()){
+    <button mat-menu-item routerLink="/recompensas">Ver recompensas</button>
+    }
+    @if(visitanteLogueado()){
+    <button mat-menu-item routerLink="/recompensas/canjear">Canjear</button>
+    <button mat-menu-item routerLink="/recompensas/historial">Historial de canjes</button>
+    }
+    @if(administradorLogueado() || operadorLogueado()){
+    <button mat-menu-item routerLink="/recompensas/crear">Crear recompensa</button>
+    }
+  </mat-menu>
+  }
+
+  <!-- PUNTUACIÓN -->
+  @if(administradorLogueado() || visitanteLogueado()){
+  <button mat-button [matMenuTriggerFor]="menuPuntuacion">Puntuación</button>
+  <mat-menu #menuPuntuacion="matMenu">
+    @if(visitanteLogueado()){
+    <button mat-menu-item routerLink="/puntuacion/historial">Historial de puntuación</button>
+    }
+    <button mat-menu-item routerLink="/ranking">Ranking</button>
+  </mat-menu>
+  }
+
+  <!-- VISITAS -->
+  @if(operadorLogueado()){
+  <button mat-button [matMenuTriggerFor]="menuVisitas">Visitas</button>
+  <mat-menu #menuVisitas="matMenu">
+    <button mat-menu-item routerLink="/visitas/ingresar">Ingresar a Atracción</button>
+    <button mat-menu-item routerLink="/visitas/egresar">Egresar de Atracción</button>
+  </mat-menu>
+  }
+
+  <!-- PERFIL (a la derecha) -->
+  <span class="spacer"></span>
+  <button mat-icon-button routerLink="/perfil">
+    <mat-icon>account_circle</mat-icon>
+  </button>

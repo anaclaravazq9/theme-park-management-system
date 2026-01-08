@@ -1,0 +1,9 @@
+<div class="porcentaje-container">
+  <div class="porcentaje-header">
+    <span class="porcentaje-titulo">Ocupación</span>
+    <span class="porcentaje-valor">{{ porcentaje.toFixed(1) }}%</span>
+  </div>
+  <div class="porcentaje-bar">
+    <div class="porcentaje-fill" [style.width.%]="porcentaje"></div>
+  </div>
+</div>

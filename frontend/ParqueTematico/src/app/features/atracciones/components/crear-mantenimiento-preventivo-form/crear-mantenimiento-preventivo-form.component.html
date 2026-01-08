@@ -1,0 +1,33 @@
+<form (ngSubmit)="crearMantenimientoPreventivo()" class="form-crear-mantenimiento">
+
+    @if(creacionExitosa()){
+    <app-exito mensaje="Mantenimiento creado con éxito."></app-exito>
+    <app-boton label="Volver al detalle de la atracción" color="primary" (click)="redirigirAtraccion()"></app-boton>
+    }
+    @else{
+    <app-form-date label="Fecha y hora de inicio" [(value)]="mantenimiento.fechaInicio" name="fechaInicio"
+        [required]="true" [conHora]="true">
+
+    </app-form-date>
+    <app-form-number label="Duración (en horas)" placeholder="Duración del mantenimiento (en horas)"
+        [(value)]="mantenimiento.duracion" name="duracion" [required]="true" [min]="1">
+    </app-form-number>
+
+    <app-form-descripcion-text label="Descripción" placeholder="Describe el mantenimiento..."
+        [(value)]="mantenimiento.descripcion" name="descripcion" [required]="true">
+    </app-form-descripcion-text>
+
+    @if (error()) {
+    <app-error [mensaje]="error"></app-error>
+    }
+    @if (estaCargando()) {
+    <app-cargando [mensaje]="'Cargando...'"></app-cargando>
+    }
+    <div class="botones">
+        <app-boton label="Cancelar" color="accent" (click)="redirigirAtraccion()" [disabled]="estaCargando()">
+        </app-boton>
+        <app-boton label="Programar Mantenimiento" color="primary" type="submit" [disabled]="estaCargando()">
+        </app-boton>
+    </div>
+    }
+</form>

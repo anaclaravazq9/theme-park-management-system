@@ -1,0 +1,79 @@
+<div class="incidencias-panel">
+  <div class="incidencias-header">
+    <div class="card-header-content">
+      <mat-icon class="incidencias-icon">warning</mat-icon>
+      <div class="incidencias-titulo-container">
+        <span class="incidencias-titulo">Incidencias</span>
+        <p class="incidencias-descripcion">
+          Aquí se encuentran las incidencias que los operadores pueden gestionar y las incidencias temporales generadas por programación de mantenimientos preventivos.
+        </p>
+      </div>
+    </div>
+    @if(esOperador()){
+    <button mat-button class="agregar-btn" (click)="redirigirCrearIncidencia()">
+      <mat-icon>add</mat-icon>
+      <span class="agregar-texto">Crear incidencia</span>
+    </button>
+    }
+    @if(esAdministrador()){
+        <button mat-button class="agregar-btn" (click)="redirigirCrearMantenimientoPreventivo()">
+      <mat-icon>add</mat-icon>
+      <span class="agregar-texto">Programar mantenimiento preventivo</span>
+    </button>
+    }
+  </div>
+
+  @if(eliminacionExitosa()){
+  <app-exito mensaje="Incidencia eliminada correctamente"></app-exito>
+  }
+  @if(estaCargando()){
+  <app-cargando></app-cargando>
+  }
+  @if(error()){
+  <app-error [mensaje]="error"></app-error>
+  }
+  @if(incidencias.length === 0 && !estaCargando() && !error()){
+  <app-vacio-mensaje mensaje="No hay incidencias para esta atracción"></app-vacio-mensaje>
+  }
+  @else{
+  <div class="incidencias-lista">
+    @for (incidencia of incidencias; track incidencia.id) {
+    <div class="incidencia-item" [class.mantenimiento-preventivo]="incidencia.fechaFin">
+      @if (incidencia.fechaFin) {
+      <mat-icon class="tipo-icon mantenimiento-icon">build_circle</mat-icon>
+      }
+      @else {
+      <mat-icon class="tipo-icon incidencia-icon">error</mat-icon>
+      }
+      <div class="incidencia-info">
+        <div class="incidencia-nombre">{{ incidencia.nombre }}</div>
+        <div class="incidencia-descripcion">{{ incidencia.descripcion }}</div>
+        <div class="incidencia-fechas">
+          <span class="fecha-inicio">
+            <mat-icon>event</mat-icon>
+            Inicio: {{ incidencia.fecha | date:'dd/MM/yyyy HH:mm' }}
+          </span>
+          @if (incidencia.fechaFin) {
+          <span class="fecha-fin">
+            <mat-icon>event_available</mat-icon>
+            Fin: {{ incidencia.fechaFin | date:'dd/MM/yyyy HH:mm' }}
+          </span>
+          }
+          @else {
+          <span class="fecha-indefinida">
+            <mat-icon>event_busy</mat-icon>
+            Sin fecha de finalización
+          </span>
+          }
+        </div>
+      </div>
+      @if (!incidencia.fechaFin && esOperador()) {
+      <button mat-icon-button class="eliminar-btn" (click)="eliminarIncidencia(incidencia.id)">
+        <mat-icon>delete</mat-icon>
+      </button>
+      }
+    </div>
+    }
+  </div>
+  }
+</div>

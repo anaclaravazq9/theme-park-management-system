@@ -1,0 +1,77 @@
+<div class="consultar-aforo-container">
+  @if(estaCargando()){
+    <app-cargando></app-cargando>
+  }
+
+  @if(error()){
+    <app-error [mensaje]="error"></app-error>
+  }
+
+  @if(!atraccionSeleccionada){
+    <app-titulo-page 
+      titulo="Consultar Aforo" 
+      subtitulo="Seleccioná una atracción para ver su estado de ocupación" 
+      icono="people">
+    </app-titulo-page>
+    @if(atracciones().length === 0 && !estaCargando() && !error()){
+      <app-vacio-mensaje mensaje="No hay atracciones disponibles"></app-vacio-mensaje>
+    }
+
+    <div class="atracciones-lista">
+      @for(atraccion of atracciones(); track atraccion.id){
+        <div class="atraccion-item">
+          <span class="atraccion-nombre">{{ atraccion.nombre }}</span>
+          <button mat-raised-button color="primary" (click)="seleccionarAtraccion(atraccion)">
+            Ver Aforo
+          </button>
+        </div>
+      }
+    </div>
+  }
+
+  @if(atraccionSeleccionada){
+    <div class="aforo-detalle">
+      <button mat-raised-button color="accent" (click)="volver()" class="btn-volver">
+        <mat-icon>arrow_back</mat-icon>
+        Volver
+      </button>
+
+      @if(aforo()){
+        <div class="aforo-container">
+          <div class="aforo-header">
+            <mat-icon class="atraccion-icon">attractions</mat-icon>
+            <div class="header-text">
+              <h2>{{ atraccionSeleccionada.nombre }}</h2>
+              <p>Estado de ocupación actual</p>
+            </div>
+          </div>
+
+          <div class="aforo-stats">
+            <app-stat-card 
+              label="Ocupados" 
+              [valor]="aforo()!.ocupados" 
+              icono="person" 
+              tipo="ocupados">
+            </app-stat-card>
+
+            <app-stat-card 
+              label="Libres" 
+              [valor]="aforo()!.libres" 
+              icono="event_seat" 
+              tipo="libres">
+            </app-stat-card>
+
+            <app-stat-card 
+              label="Capacidad" 
+              [valor]="calcularTotal()" 
+              icono="groups" 
+              tipo="total">
+            </app-stat-card>
+          </div>
+
+          <app-porcentaje-ocupacion [porcentaje]="calcularPorcentaje()"></app-porcentaje-ocupacion>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,35 @@
+<div class="perfil-container">
+    @if (estaCargando()) {
+    <app-cargando></app-cargando>
+    }
+    @if (edicionExitosa()) {
+    <app-exito mensaje="Perfil actualizado con éxito. Aguarde unos segundos para realizar otra edición."></app-exito>
+    }
+    <app-item-editable label="Roles" [value]="usuarioLogueado()?.roles?.join(', ') ?? ''" [editable]="false" />
+    @if(esVisitante()){
+    <app-item-editable label="Nombre" [value]="usuarioLogueado()?.nombre" [editable]="!edicionExitosa()"
+        (valueChange)="actualizarCampo('nombre', $event)" />
+    <app-item-editable label="Apellido" [value]="usuarioLogueado()?.apellido" [editable]="!edicionExitosa()"
+        (valueChange)="actualizarCampo('apellido', $event)" />
+    <app-item-editable label="Email" [value]="usuarioLogueado()?.email" [editable]="!edicionExitosa()"
+        (valueChange)="actualizarCampo('email', $event)" />
+    <app-item-editable label="Nueva contraseña" [value]="" [editable]="!edicionExitosa()"
+        (valueChange)="actualizarCampo('contrasena', $event)" />
+    <app-fecha-editable label="Fecha de nacimiento" [value]="usuarioLogueado()?.fechaNacimiento ? usuarioLogueado()?.fechaNacimiento : null"
+        [editable]="!edicionExitosa()" (valueChange)="actualizarFecha($event)" />
+    @if(error()){
+    <app-error [mensaje]="error"></app-error>
+    }
+    <app-item-editable label="Nivel de membresía" [value]="usuarioLogueado()?.membresia | formatearMembresia" [editable]="false" />
+    <app-item-editable label="Pulsera" [value]="usuarioLogueado()?.pulsera" [editable]="false" />
+    <app-item-editable label="Puntos" [value]="usuarioLogueado()?.puntos?.toString()" [editable]="false" />
+    }
+    @else {
+    <app-item-editable label="Nombre" [value]="usuarioLogueado()?.nombre" [editable]="false" />
+    <app-item-editable label="Apellido" [value]="usuarioLogueado()?.apellido" [editable]="false" />
+    <app-item-editable label="Email" [value]="usuarioLogueado()?.email" [editable]="false" />
+    @if(error()){
+    <app-error [mensaje]="error"></app-error>
+    }
+    }
+</div>

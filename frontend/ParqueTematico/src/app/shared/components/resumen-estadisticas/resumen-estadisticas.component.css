@@ -1,0 +1,21 @@
+.total-resumen {
+    text-align: center;
+    margin: 1.5rem 0;
+    font-size: 1.1rem;
+    color: #555;
+}
+
+.total-resumen strong {
+    color: #d278d1;
+    font-size: 1.3rem;
+}
+
+.total-resumen strong.color-especial {
+    color: #d278d1;
+}
+
+@media (max-width: 768px) {
+    .total-resumen {
+        font-size: 1rem;
+    }
+}

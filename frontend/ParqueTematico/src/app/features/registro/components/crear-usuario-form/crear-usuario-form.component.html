@@ -1,0 +1,34 @@
+<form (ngSubmit)="submit()" class="form-crear-usuario">
+    @if(registroExitoso()){
+    <app-exito [mensaje]="'Usuario creado con éxito.'"></app-exito>
+    }
+
+    <app-form-registro-base [usuario]="usuario"></app-form-registro-base>
+    <div class="roles">
+    <label>Roles:</label>
+    <div *ngFor="let rol of rolesDisponibles">
+      <mat-checkbox [checked]="usuario.roles!.includes(rol)"
+                    (change)="toggleRol(rol)">
+        {{ rol }}
+      </mat-checkbox>
+    </div>
+  </div>
+
+    @if(usuario.roles!.includes('Visitante')){
+    <div>
+        <app-form-date label="Fecha de Nacimiento" [(value)]="usuario.fechaNacimiento">
+        </app-form-date>
+        <app-membresia-select [(valor)]="usuario.membresia" ></app-membresia-select>
+    </div>
+    }
+    @if(estaCargando()){
+    <app-cargando></app-cargando>
+    }
+    @if (error()) {
+    <app-error [mensaje]="error"></app-error>
+    }
+    <div class="botones">
+        <app-boton label="Cancelar" color="accent" (click)="redirigirInicio()" [disabled]="estaCargando()"></app-boton>
+        <app-boton label="Crear Usuario" color="primary" type="submit" [disabled]="estaCargando()"></app-boton>
+    </div>
+</form>

@@ -1,0 +1,8 @@
+.w-full {
+    width: 100%;
+}
+
+.w-full app-error,
+.w-full app-exito {
+    margin-top: 5%;
+}

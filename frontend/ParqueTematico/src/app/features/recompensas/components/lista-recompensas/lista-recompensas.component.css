@@ -1,0 +1,28 @@
+.lista-recompensas-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;             
+  padding: 1rem;          
+  max-width: 1300px;       
+  margin: 0 auto;         
+}
+
+.lista-recompensas-container mat-accordion {
+  width: 100%;
+}
+
+.lista-recompensas-container app-card-recompensa {
+  width: 100%;
+  display: block;
+}
+
+.lista-recompensas-container app-error,
+.lista-recompensas-container app-cargando {
+  align-self: stretch;
+  display: flex;            
+  width: 100%;    
+  max-width: 1300px;          
+  box-sizing: border-box;   
+  margin-bottom: 1rem;      
+  justify-content: center;
+}

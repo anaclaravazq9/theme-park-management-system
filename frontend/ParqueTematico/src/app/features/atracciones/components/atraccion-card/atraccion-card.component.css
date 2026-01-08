@@ -1,0 +1,150 @@
+
+.atraccion-card {
+  background-color: #f5f5f5;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 20px !important;
+  min-height: 140px;
+}
+
+.atraccion-card:hover {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.card-header-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 0 0 auto;
+}
+
+.atraccion-icon {
+  color: #d2336d;
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.header-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.atraccion-nombre {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+  color: rgba(0, 0, 0, 0.87);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+mat-card-subtitle {
+  font-size: 14px !important;
+  color: rgba(0, 0, 0, 0.6) !important;
+  margin-top: 4px !important;
+}
+
+mat-card-content {
+  flex: 1;
+  padding: 0 20px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.descripcion {
+  color: rgba(0, 0, 0, 0.7);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 12px 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.info-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.info-chip {
+  font-size: 12px !important;
+  min-height: 32px !important;
+  padding: 4px 12px !important;
+  background: rgba(210, 51, 109, 0.1) !important;
+  color: #d2336d !important;
+  border: 1px solid rgba(210, 51, 109, 0.3) !important;
+}
+
+.info-chip mat-icon {
+  font-size: 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+  color: #d2336d !important;
+  margin-right: 4px !important;
+}
+
+.incidencia-chip {
+  font-size: 12px !important;
+  min-height: 32px !important;
+  padding: 4px 12px !important;
+  background: rgba(255, 152, 0, 0.1) !important;
+  color: #ff9800 !important;
+  border: 1px solid rgba(255, 152, 0, 0.3) !important;
+}
+
+.incidencia-chip mat-icon {
+  font-size: 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+  color: #ff9800 !important;
+  margin-right: 4px !important;
+}
+
+mat-card-actions {
+  padding: 0 20px !important;
+  margin: 0 !important;
+  border-top: none;
+  flex: 0 0 auto;
+}
+
+.ver-detalle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #d2336d;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  padding: 8px 16px;
+  border-left: 2px solid rgba(210, 51, 109, 0.2);
+  cursor: pointer;
+}
+
+.ver-detalle:hover {
+  gap: 8px;
+  color: #b82d5f;
+  background: rgba(210, 51, 109, 0.05);
+}
+
+.ver-detalle mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+app-cargando,
+app-error,
+app-vacio-mensaje {
+  display: block;
+  margin: 2rem auto;
+  max-width: 600px;
+}

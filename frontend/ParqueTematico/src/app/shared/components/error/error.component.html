@@ -1,0 +1,10 @@
+@if(visible())
+{
+<mat-card class="error-box" appearance="outlined">
+  <div class="header">
+    <mat-icon color="warn">error_outline</mat-icon>
+    <span class="mensaje">{{ mensaje() }}</span>
+    <mat-icon class="cerrar" (click)="cerrar()">close</mat-icon>
+  </div>
+</mat-card>
+}

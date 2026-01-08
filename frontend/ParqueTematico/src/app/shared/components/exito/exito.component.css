@@ -1,0 +1,41 @@
+.exito-box {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  padding: 0.75rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  animation: fadeIn 0.3s ease;
+  flex-wrap: nowrap;
+  margin-bottom: 5%;
+  margin-top : 5%;
+}
+
+.mensaje {
+  word-break: break-word;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  overflow: hidden;
+  text-overflow: ellipsis; 
+  white-space: normal;
+  flex: 1 1 auto; 
+}
+
+mat-icon {
+  flex-shrink: 0;
+  font-size: 24px;
+  color: #155724;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+

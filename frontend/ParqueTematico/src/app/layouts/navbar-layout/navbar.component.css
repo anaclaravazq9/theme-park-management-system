@@ -1,0 +1,22 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;    
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 18px;
+  margin-right: 24px;
+  text-transform: none;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.navbar button[routerLink="/perfil"] {
+  position: relative;
+  right: 30px;
+}

@@ -1,0 +1,27 @@
+<div class="historial-container">
+
+  <div class="titulo-wrapper">
+    <app-titulo-page titulo="Historial de Puntuación" subtitulo="Revisá todos los puntos que has acumulado" icono="stars"></app-titulo-page>
+  </div>
+
+  @if(estaCargando()) {
+    <app-cargando mensaje="Cargando historial de puntuación..."></app-cargando>
+  }
+
+  @if(error()) {
+    <app-error [mensaje]="error"></app-error>
+  }
+
+  @if(!estaCargando() && registros.length === 0) {
+    <app-vacio-mensaje 
+      mensaje="No tienes puntos registrados aún." 
+      subtitulo="Cuando acumules puntos, aparecerán aquí.">
+    </app-vacio-mensaje>
+  }
+
+  @if(!estaCargando() && registros.length > 0) {
+    <app-tabla-generica [configuracion]="configuracionTabla"></app-tabla-generica>
+    
+    <app-resumen-estadisticas [estadisticas]="estadisticas"></app-resumen-estadisticas>
+  }
+</div>

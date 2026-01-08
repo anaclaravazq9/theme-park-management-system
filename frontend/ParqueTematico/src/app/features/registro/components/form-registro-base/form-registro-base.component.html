@@ -1,0 +1,41 @@
+<form class="form-registro-base">
+  <app-form-text
+  label="Nombre"
+  placeholder="Ingresá tu nombre"
+  [(value)]="usuario.nombre"
+  (valueChange)="usuarioChange.emit(usuario)"
+  name="nombre"
+  [required]="true">
+  </app-form-text>
+
+  <app-form-text
+  label="Apellido"
+  placeholder="Ingresá tu apellido"
+  [(value)]="usuario.apellido"
+  (valueChange)="usuarioChange.emit(usuario)"
+  name="apellido"
+  [required]="true">
+  </app-form-text>
+
+  <app-form-text
+  label="Email"
+  placeholder="Ingresá tu email"
+  [(value)]="usuario.email"
+  (valueChange)="usuarioChange.emit(usuario)"
+  name="email"
+  [required]="true">
+  </app-form-text>
+
+  <mat-form-field appearance="outline" class="control">
+    <mat-label>Contraseña</mat-label>
+    <input matInput [type]="mostrarContrasena ? 'text' : 'password'" [(ngModel)]="usuario.contrasena" (valueChange)="usuarioChange.emit(usuario)" name="contrasena"
+      required />
+    <button mat-icon-button matSuffix type="button" (click)="toggleMostrarContrasena()" [attr.aria-label]="
+            mostrarContrasena ? 'Ocultar contraseña' : 'Mostrar contraseña'
+          ">
+      <mat-icon>{{
+        mostrarContrasena ? 'visibility' : 'visibility_off'
+        }}</mat-icon>
+    </button>
+  </mat-form-field>
+</form>

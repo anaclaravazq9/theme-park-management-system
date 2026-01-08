@@ -1,0 +1,20 @@
+<div class="lista-atracciones-container">
+  <app-titulo-page titulo="Atracciones" subtitulo="¡Visualizá todas las atracciones del parque!" icono="attractions"></app-titulo-page>
+    @if(estaCargando()){
+    <app-cargando></app-cargando>
+    }
+
+    @if(error()){
+    <app-error [mensaje]="error"></app-error>
+    }
+
+    @if(atracciones().length === 0 && !estaCargando() && !error()){
+    <app-vacio-mensaje mensaje="No hay atracciones disponibles"></app-vacio-mensaje>
+    }
+
+    <div class="atracciones-grid">
+        @for(atraccion of atracciones(); track atraccion.id){
+        <app-atraccion-card [atraccion]="atraccion"></app-atraccion-card>
+        }
+    </div>
+</div>

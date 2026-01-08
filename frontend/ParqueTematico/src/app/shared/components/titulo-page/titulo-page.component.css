@@ -1,0 +1,29 @@
+
+.page-header {
+  text-align: center;
+  margin-bottom: -1rem;
+  margin-top: 1rem;
+}
+
+.page-title {
+  margin: 0 0 8px 0;
+  font-size: 30px;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.87);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.page-title mat-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: 15px;
+  color: rgba(0, 0, 0, 0.54);
+}

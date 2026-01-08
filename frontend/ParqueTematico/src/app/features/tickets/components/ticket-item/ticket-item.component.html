@@ -1,0 +1,33 @@
+<mat-card class="ticket-card">
+  <mat-card-header>
+    <div mat-card-avatar class="ticket-avatar">
+      <mat-icon>confirmation_number</mat-icon>
+    </div>
+    <mat-card-title>Ticket #{{ ticket.id }}</mat-card-title>
+    <mat-card-subtitle>{{ fechaFormateada }}</mat-card-subtitle>
+  </mat-card-header>
+  
+  <mat-card-content>
+    <div class="ticket-info">
+      <mat-chip-listbox>
+        <mat-chip-option 
+          [selected]="true"
+          [color]="tipoTicket === 'Especial' ? 'accent' : 'primary'">
+          {{ tipoTicket }}
+        </mat-chip-option>
+      </mat-chip-listbox>
+      
+      @if (ticket.eventoId) {
+        <p class="evento-info">
+          <mat-icon>event</mat-icon>
+            Evento: {{ nombreEvento() || 'Cargando...' }}
+        </p>
+      }
+      
+      <div class="qr-info">
+        <mat-icon>qr_code</mat-icon>
+        <span class="qr-text">{{ ticket.qr }}</span>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,36 @@
+<mat-expansion-panel class="recompensa-card">
+    <mat-expansion-panel-header class="recompensa-header">
+        <mat-panel-title class="header-content">
+            <div class="recompensa-title-section">
+                <h3 class="recompensa-titulo">{{ recompensa.nombre }}</h3>
+                <span class="recompensa-estado" [class.disponible]="recompensa.cantidadDisponible > 0" 
+                      [class.agotado]="recompensa.cantidadDisponible === 0">
+                    <mat-icon>{{ recompensa.cantidadDisponible > 0 ? 'check_circle' : 'cancel' }}</mat-icon>
+                    {{ recompensa.cantidadDisponible > 0 ? 'Disponible' : 'Agotado' }}
+                </span>
+            </div>
+        </mat-panel-title>
+    </mat-expansion-panel-header>
+
+    <div class="recompensa-content">
+        <div class="info-grid">
+            <app-info-item label="Descripción" [fullWidth]="true">
+                {{ recompensa.descripcion }}
+            </app-info-item>
+
+            <app-info-item icon="stars" label="Costo en puntos" class="item-puntos">
+                {{ recompensa.costoPuntos }} puntos
+            </app-info-item>
+
+            <app-info-item icon="inventory" label="Cantidad disponible" class="item-cantidad">
+                {{ recompensa.cantidadDisponible }}
+            </app-info-item>
+
+            @if(recompensa.nivelMembresiaRequerido) {
+            <app-info-item icon="workspace_premium" label="Nivel de membresía" class="item-membresia">
+                {{ recompensa.nivelMembresiaRequerido | formatearMembresia }}
+            </app-info-item>
+            }
+        </div>
+    </div>
+</mat-expansion-panel>

@@ -1,0 +1,49 @@
+<div class="fecha-hora-wrapper">
+
+    <mat-card class="fecha-hora-card" appearance="raised">
+        <mat-card-header>
+            <mat-card-title>
+                <h3>
+                    <mat-icon>schedule</mat-icon>
+                    Fecha y Hora Actual
+                </h3>
+            </mat-card-title>
+
+        </mat-card-header>
+        <mat-card-content class="display-fecha">
+            <p class="fecha-actual-display">{{ fechaHoraActual() | date: 'dd-MM-yyyy HH:mm' }}</p>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card class="fecha-hora-card" appearance="raised">
+        <mat-card-header>
+            <mat-card-title>
+                <h3>
+                    <mat-icon>edit_calendar</mat-icon>
+                    Actualizar Fecha y Hora
+                </h3>
+            </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+            @if(cambioExitoso()){
+            <app-exito mensaje="¡Fecha y hora actualizadas exitosamente!"></app-exito>
+            }
+            <app-form-date label="Fecha y hora de sistema actual" [(value)]="fechaHoraNueva"
+                name="fechaHoraSistemaActual" [required]="true" [conHora]="true"></app-form-date>
+                @if (estaCargando()){
+                <app-cargando></app-cargando>
+                }
+
+                <div class="botones">
+                    <app-boton label="Cancelar" color="accent" (click)="redirigirInicio()" [disabled]="estaCargando()">
+                    </app-boton>
+                    <app-boton label="Guardar" color="primary" (click)="actualizarFechaHora()">
+                    </app-boton>
+                </div>
+
+                @if (error()){
+                <app-error [mensaje]="error"></app-error>
+                }
+        </mat-card-content>
+    </mat-card>
+</div>

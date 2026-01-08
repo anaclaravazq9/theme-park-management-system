@@ -1,0 +1,39 @@
+.detalle-atraccion-page {
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.header-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.volver-btn {
+  color: #2c3e50;
+  transition: color 0.2s ease;
+}
+
+.volver-btn:hover {
+  color: #d2336d;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.editar-btn
+{
+  color: #2c3e50;
+  transition: color 0.2s ease;
+}
+
+.eliminar-btn {
+  color: #e74c3c;
+  transition: color 0.2s ease;
+}
+

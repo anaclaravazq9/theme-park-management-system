@@ -1,0 +1,33 @@
+.vacio-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 2rem;
+  color: rgba(0, 0, 0, 0.6);
+  margin-top: 5%;
+  background: #f9f9f9;
+}
+
+.vacio-container .vacio-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: rgba(0, 0, 0, 0.26);
+  margin-bottom: -1rem;
+}
+
+.vacio-container h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.vacio-container p {
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 400px;
+  margin: 0 auto;
+  color: rgba(0, 0, 0, 0.54);
+}

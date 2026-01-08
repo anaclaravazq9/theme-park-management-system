@@ -1,0 +1,112 @@
+<div class="page-wrapper">
+  @if (!compraExitosa()) {
+  <mat-card class="compra-card" appearance="raised">
+    <app-titulo-page titulo="Comprar Ticket Especial" subtitulo="Seleccioná un evento especial para tu visita"
+      icono="confirmation_number"></app-titulo-page>
+
+    <form class="compra-form" (ngSubmit)="comprarTicket()" novalidate>
+      @if (estaCargandoEventos()) {
+      <app-cargando [mensaje]="'Cargando eventos disponibles...'"></app-cargando>
+      } @else if (eventos().length === 0) {
+      <div class="sin-eventos">
+        <h3>No hay eventos especiales disponibles</h3>
+        <p>Actualmente no tenemos eventos especiales programados. Te recomendamos:</p>
+        <ul>
+          <li>Revisar más tarde por nuevos eventos</li>
+          <li>Considerar comprar un <a routerLink="/tickets/comprar-general">ticket general</a></li>
+        </ul>
+      </div>
+      } @else {
+      <mat-form-field appearance="outline" class="control">
+        <mat-label>Evento especial</mat-label>
+        <mat-select [(ngModel)]="eventoSeleccionado" name="evento" required>
+          @for (evento of eventos(); track evento.id) {
+          <mat-option [value]="evento.id">
+            {{ evento.nombre }} - {{ evento.fechaInicio | date:'dd/MM/yyyy HH:mm' }}
+            @if (evento.cuposDisponibles <= 5 && evento.cuposDisponibles> 0) {
+              <span class="cupos-limitados">({{ evento.cuposDisponibles }} cupos restantes)</span>
+              }
+              @if (evento.cuposDisponibles === 0) {
+              <span class="sin-cupos">(Sin cupos)</span>
+              }
+          </mat-option>
+          } @empty {
+          <mat-option disabled>No hay eventos disponibles</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      @if (eventoSeleccionado && obtenerEventoSeleccionado()) {
+      <div class="info-evento">
+        <h3>Información del Evento</h3>
+        <div class="evento-details">
+          <p><strong>Nombre:</strong> {{ obtenerEventoSeleccionado()?.nombre }}</p>
+          <p><strong>Fecha del evento:</strong> {{ obtenerEventoSeleccionado()?.fechaInicio | date:'dd/MM/yyyy HH:mm' }}
+          </p>
+          <p><strong>Duración:</strong> {{ obtenerEventoSeleccionado()?.fechaInicio | date:'HH:mm' }} - {{
+            obtenerEventoSeleccionado()?.fechaFin | date:'HH:mm' }}</p>
+          <p><strong>Cupos disponibles:</strong> {{ obtenerEventoSeleccionado()?.cuposDisponibles }}</p>
+          <p><strong>Costo adicional:</strong> ${{ obtenerEventoSeleccionado()?.costoAdicional }}</p>
+        </div>
+      </div>
+      }
+
+      <div class="info-ticket">
+        <h3>Información del Ticket Especial</h3>
+        <ul>
+          <li>Acceso a todas las atracciones básicas del parque</li>
+          <li>Acceso exclusivo al evento especial seleccionado</li>
+          <li>Atracciones incluidas en el evento especial</li>
+          <li>Válido durante el evento</li>
+        </ul>
+      </div>
+      }
+
+      @if (estaCargando()) {
+      <app-cargando [mensaje]="'Procesando compra...'"></app-cargando>
+      }
+
+      @if (!estaCargando() && !estaCargandoEventos()) {
+      <div class="button-group">
+        <app-boton label="Cancelar" color="accent" type="button" (click)="volverATickets()">
+        </app-boton>
+        <app-boton label="Comprar Ticket" color="primary" type="submit"
+          [disabled]="!eventoSeleccionado || eventos().length === 0">
+        </app-boton>
+      </div>
+      }
+
+      @if (error()) {
+      <app-error [mensaje]="error"></app-error>
+      }
+    </form>
+  </mat-card>
+  }
+
+  @if (compraExitosa()) {
+  <mat-card class="exito-card" appearance="raised">
+    <div class="card-header">
+      <h1 class="card-title">¡Compra Exitosa!</h1>
+      <p class="card-subtitle">Tu ticket especial ha sido generado correctamente</p>
+    </div>
+
+    <div class="ticket-info">
+      <h3>Detalles del Ticket</h3>
+      <div class="ticket-details">
+        <p><strong>ID:</strong> #{{ ticketComprado()?.id }}</p>
+        <p><strong>Fecha del evento:</strong> {{ obtenerEventoSeleccionado()?.fechaInicio | date:'dd/MM/yyyy' }}</p>
+        <p><strong>Tipo:</strong> Ticket Especial</p>
+        <p><strong>Evento:</strong> {{ obtenerEventoSeleccionado()?.nombre }}</p>
+        <p><strong>Código QR:</strong> {{ ticketComprado()?.qr }}</p>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <app-boton label="Ver Mis Tickets" color="primary" type="button" (click)="volverATickets()">
+      </app-boton>
+      <app-boton label="Comprar Otro" color="accent" type="button" (click)="comprarOtroTicket()">
+      </app-boton>
+    </div>
+  </mat-card>
+  }
+</div>

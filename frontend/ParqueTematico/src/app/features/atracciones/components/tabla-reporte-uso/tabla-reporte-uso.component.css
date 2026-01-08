@@ -1,0 +1,116 @@
+.tabla-reporte {
+  padding-bottom: 0.1%;
+}
+
+.table-card {
+  margin-top: 24px;
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: 40px; 
+}
+
+.table-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: #333;
+  border-bottom: 2px solid #33333399;
+}
+
+.header-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.table-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  flex: 1;
+}
+
+.total-count {
+  padding: 6px 14px;
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.reporte-table {
+  width: 100%;
+}
+
+.header-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.header-cell mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: #c2185b;
+}
+
+th.mat-header-cell {
+  background-color: #f5f5f5;
+  color: #333;
+  font-weight: 600;
+  padding: 16px 24px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+td.mat-cell {
+  padding: 16px 24px;
+  font-size: 15px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.nombre-cell {
+  font-weight: 500;
+  color: #333;
+}
+
+.visitas-cell {
+  text-align: left;
+}
+
+.visitas-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.visitas-badge {
+  font-size: 20px;
+  font-weight: 700;
+  color: #c2185b;
+}
+
+.visitas-badge .label {
+  font-size: 13px;
+  color: #c2185b; 
+  font-weight: 500;
+}
+
+.table-row {
+  transition: background-color 0.2s;
+  cursor: pointer;
+}
+
+.table-row:hover {
+  background-color: #f8f9fa;
+}

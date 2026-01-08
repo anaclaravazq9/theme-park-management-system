@@ -1,0 +1,17 @@
+.autoregistro-page {
+  display: flex;
+  justify-content: center; 
+  align-items: center;     
+  min-height: 100vh;       
+  padding: 24px;
+  background: linear-gradient(180deg, #f5f7fb 0%, #eaf1fb 100%);
+}
+
+.autoregistro-card-container {
+  width: 100%;
+  max-width: 500px;        
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+}

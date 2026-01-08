@@ -1,0 +1,41 @@
+<div class="page-wrapper">
+  <mat-card class="login-card" appearance="raised">
+    <div class="card-header">
+      <h1 class="card-title">Iniciar sesión</h1>
+      <p class="card-subtitle">Ingresá tus credenciales para continuar</p>
+    </div>
+
+    <form class="login-form" (ngSubmit)="login()" autocomplete="on" novalidate>
+      <app-form-text label="Email" placeholder="Email" [(value)]="email" name="email" [required]="true">
+      </app-form-text>
+
+      <mat-form-field appearance="outline" class="control">
+        <mat-label>Contraseña</mat-label>
+        <input matInput name="contrasena" [(ngModel)]="contrasena" [type]="mostrarContrasena ? 'text' : 'password'"
+          required autocomplete="current-password" />
+        <button mat-icon-button matSuffix type="button" (click)="toggleMostrarContrasena()" [attr.aria-label]="
+            mostrarContrasena ? 'Ocultar contraseña' : 'Mostrar contraseña'
+          ">
+          <mat-icon>{{
+            mostrarContrasena ? 'visibility' : 'visibility_off'
+            }}</mat-icon>
+        </button>
+      </mat-form-field>
+
+      @if (estaCargando()) {
+      <app-cargando [mensaje]="'Cargando...'"></app-cargando>
+      }
+      <app-boton label="Ingresar" color="primary" type="submit"></app-boton>
+
+      @if (error()) {
+      <app-error [mensaje]="error"></app-error>
+      }
+
+    </form>
+
+    <div class="card-footer">
+      <span>¿No tenés cuenta?</span>
+      <a routerLink="/registro">Crear cuenta</a>
+    </div>
+  </mat-card>
+</div>

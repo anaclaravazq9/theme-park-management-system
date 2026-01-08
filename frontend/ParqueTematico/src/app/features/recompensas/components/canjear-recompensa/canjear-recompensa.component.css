@@ -1,0 +1,96 @@
+.canjear-container {
+  max-width: 800px;
+  margin: 0.1rem auto 2rem;
+  padding: 2rem;
+}
+
+.recompensas-lista {
+  margin-bottom: 2rem;
+}
+
+.recompensas-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 4%;
+}
+
+.recompensa-card {
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.recompensa-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.recompensa-card.selected {
+  border-color: #3f51b5;
+  background-color: #f0f4ff;
+}
+
+.radio-button {
+  width: 100%;
+}
+
+.recompensa-info {
+  margin-left: 0.5rem;
+  width: 100%;
+}
+
+.recompensa-info h3 {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+  font-size: 1.3rem;
+}
+
+.descripcion {
+  color: #666;
+  margin: 0 0 1rem 0;
+}
+
+.detalles {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+}
+
+.costo {
+  color: #478cc0d9;
+  font-weight: 600;
+}
+
+.disponible {
+  color: #639265;
+}
+
+.nivel {
+  color: #8f68bed9;
+  font-weight: 500;
+}
+
+.botones {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+app-error,
+app-exito,
+app-cargando {
+  margin-bottom: 1.5rem;
+}
+
+.estrella {
+  font-size: 20px;
+  vertical-align: middle;
+  color: #d3d615;
+}
+
+.titulo-section {
+  margin-bottom: 6%;
+}

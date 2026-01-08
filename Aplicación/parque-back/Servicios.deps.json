@@ -1,0 +1,185 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "Servicios/1.0.0": {
+        "dependencies": {
+          "Dominio": "1.0.0",
+          "IRepositorios": "1.0.0",
+          "IServicios": "1.0.0",
+          "Reflection": "1.0.0",
+          "StyleCop.Analyzers": "1.2.0-beta.261"
+        },
+        "runtime": {
+          "Servicios.dll": {}
+        }
+      },
+      "BCrypt.Net-Next/4.0.3": {
+        "runtime": {
+          "lib/net6.0/BCrypt.Net-Next.dll": {
+            "assemblyVersion": "4.0.3.0",
+            "fileVersion": "4.0.3.0"
+          }
+        }
+      },
+      "StyleCop.Analyzers/1.2.0-beta.261": {
+        "dependencies": {
+          "StyleCop.Analyzers.Unstable": "1.2.0.261"
+        }
+      },
+      "StyleCop.Analyzers.Unstable/1.2.0.261": {},
+      "Dominio/1.0.0": {
+        "dependencies": {
+          "Excepciones": "1.0.0",
+          "IPlugins": "1.0.0",
+          "StyleCop.Analyzers": "1.2.0-beta.261",
+          "Utilidades": "1.0.0"
+        },
+        "runtime": {
+          "Dominio.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "Excepciones/1.0.0": {
+        "dependencies": {
+          "StyleCop.Analyzers": "1.2.0-beta.261"
+        },
+        "runtime": {
+          "Excepciones.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "IPlugins/1.0.0": {
+        "dependencies": {
+          "StyleCop.Analyzers": "1.2.0-beta.261"
+        },
+        "runtime": {
+          "IPlugins.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "IRepositorios/1.0.0": {
+        "dependencies": {
+          "StyleCop.Analyzers": "1.2.0-beta.261"
+        },
+        "runtime": {
+          "IRepositorios.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "IServicios/1.0.0": {
+        "dependencies": {
+          "Dominio": "1.0.0",
+          "StyleCop.Analyzers": "1.2.0-beta.261"
+        },
+        "runtime": {
+          "IServicios.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "Reflection/1.0.0": {
+        "dependencies": {
+          "Excepciones": "1.0.0",
+          "IPlugins": "1.0.0",
+          "StyleCop.Analyzers": "1.2.0-beta.261"
+        },
+        "runtime": {
+          "Reflection.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "Utilidades/1.0.0": {
+        "dependencies": {
+          "BCrypt.Net-Next": "4.0.3",
+          "Excepciones": "1.0.0",
+          "StyleCop.Analyzers": "1.2.0-beta.261"
+        },
+        "runtime": {
+          "Utilidades.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Servicios/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "BCrypt.Net-Next/4.0.3": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-W+U9WvmZQgi5cX6FS5GDtDoPzUCV4LkBLkywq/kRZhuDwcbavOzcDAr3LXJFqHUi952Yj3LEYoWW0jbEUQChsA==",
+      "path": "bcrypt.net-next/4.0.3",
+      "hashPath": "bcrypt.net-next.4.0.3.nupkg.sha512"
+    },
+    "StyleCop.Analyzers/1.2.0-beta.261": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-C0bMvkB95HkX2LNsKO9KbVM+BMzkHjRXxdxQ7rogiy8gtwy2yAaPNFY1+98DzlN8XUpJ/39oGX6Da7qnMp2FeA==",
+      "path": "stylecop.analyzers/1.2.0-beta.261",
+      "hashPath": "stylecop.analyzers.1.2.0-beta.261.nupkg.sha512"
+    },
+    "StyleCop.Analyzers.Unstable/1.2.0.261": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-FpInVJVmFyWIRz4oIpPpLuOkW3oFhfU4CcT7bkeZlN+iwG1T37hGVZFQ8bA2fsJv5vAHOlqLpvk7HyU3q6tF2w==",
+      "path": "stylecop.analyzers.unstable/1.2.0.261",
+      "hashPath": "stylecop.analyzers.unstable.1.2.0.261.nupkg.sha512"
+    },
+    "Dominio/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Excepciones/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "IPlugins/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "IRepositorios/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "IServicios/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Reflection/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Utilidades/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

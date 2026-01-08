@@ -1,0 +1,64 @@
+<div class="page-wrapper">
+  @if (!compraExitosa()) {
+  <mat-card class="compra-card" appearance="raised">
+    <app-titulo-page titulo="Comprar Ticket General" subtitulo="Seleccioná la fecha para tu visita al parque"
+      icono="confirmation_number"></app-titulo-page>
+
+    <form class="compra-form" (ngSubmit)="comprarTicket()" novalidate>
+      <app-form-date [label]="'Fecha de visita'" [name]="'Fecha de visita'" [(value)]="fechaSeleccionada"
+        [required]=true></app-form-date>
+      <div class="info-ticket">
+        <h3>Información del Ticket General</h3>
+        <ul>
+          <li>Acceso a todas las atracciones básicas del parque</li>
+          <li>Válido para la fecha seleccionada</li>
+          <li>No incluye eventos especiales</li>
+        </ul>
+      </div>
+
+      @if (estaCargando()) {
+      <app-cargando [mensaje]="'Procesando compra...'"></app-cargando>
+      }
+
+      @if (!estaCargando()) {
+      <div class="button-group">
+        <app-boton label="Cancelar" color="accent" type="button" (click)="volverATickets()">
+        </app-boton>
+        <app-boton label="Comprar Ticket" color="primary" type="submit" [disabled]="!fechaSeleccionada">
+        </app-boton>
+      </div>
+      }
+
+      @if (error()) {
+      <app-error [mensaje]="error"></app-error>
+      }
+    </form>
+  </mat-card>
+  }
+
+  @if (compraExitosa()) {
+  <mat-card class="exito-card" appearance="raised">
+    <div class="card-header">
+      <h1 class="card-title">¡Compra Exitosa!</h1>
+      <p class="card-subtitle">Tu ticket general ha sido generado correctamente</p>
+    </div>
+
+    <div class="ticket-info">
+      <h3>Detalles del Ticket</h3>
+      <div class="ticket-details">
+        <p><strong>ID:</strong> #{{ ticketComprado()?.id }}</p>
+        <p><strong>Fecha:</strong> {{ ticketComprado()?.fecha | date:'dd/MM/yyyy' }}</p>
+        <p><strong>Tipo:</strong> Ticket General</p>
+        <p><strong>Código QR:</strong> {{ ticketComprado()?.qr }}</p>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <app-boton label="Ver Mis Tickets" color="primary" type="button" (click)="volverATickets()">
+      </app-boton>
+      <app-boton label="Comprar Otro" color="accent" type="button" (click)="comprOtroTicket()">
+      </app-boton>
+    </div>
+  </mat-card>
+  }
+</div>

@@ -1,0 +1,27 @@
+<div class="tickets-vigentes-container">
+
+  <app-titulo-page titulo="Tickets Vigentes"
+    subtitulo="Listado de tus tickets válidos para el día de hoy y fechas futuras"
+    icono="confirmation_number"></app-titulo-page>
+
+  <app-cargando *ngIf="estaCargando()" mensaje="Cargando tickets vigentes...">
+  </app-cargando>
+
+  <app-error *ngIf="error()" [mensaje]="error" (reintentar)="cargarTicketsVigentes()">
+  </app-error>
+
+  @if(!estaCargando() && !error()){
+  @if(tickets.length === 0) {
+  <app-vacio-mensaje icono="event_busy" mensaje="No tienes tickets vigentes"
+    subtitulo="Actualmente no tienes tickets válidos para el día de hoy o fechas futuras.">
+  </app-vacio-mensaje>
+  }
+  @else{
+
+  <div class="tickets-grid">
+    <app-ticket-item *ngFor="let ticket of tickets; trackBy: trackByTicketId" [ticket]="ticket">
+    </app-ticket-item>
+  </div>
+  }
+  }
+</div>

@@ -1,0 +1,66 @@
+.tabla-card {
+  margin-bottom: 2rem;
+  overflow-x: auto;
+}
+
+.tabla-generica {
+  width: 100%;
+}
+
+.tabla-generica th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+  color: #333;
+  padding: 1rem;
+  text-align: center;
+}
+
+.tabla-generica td {
+  padding: 1rem;
+  text-align: center;
+}
+
+.header-icon {
+  vertical-align: middle;
+  margin-right: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.fila-generica {
+  transition: background-color 0.2s ease;
+}
+
+.fila-generica.hover-activo:hover {
+  background-color: #f5f5f5;
+}
+
+.puntos-cell {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.puntos-cell.positivos {
+  color: #4caf50;
+}
+
+.puntos-cell.negativos {
+  color: #f44336;
+}
+
+.puntos-icon {
+  margin-right: 0.5rem;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+  .tabla-generica th,
+  .tabla-generica td {
+    padding: 0.5rem;
+  }
+
+  .header-icon {
+    display: none;
+  }
+}

@@ -1,0 +1,80 @@
+<div class="estrategias-page">
+  <app-titulo-page titulo="Estrategias de Puntuación" subtitulo="Gestioná las estrategias disponibles y la estrategia activa del parque" [sinIcono]="true"></app-titulo-page>
+
+  @if (cambioExitoso()) {
+    <div class="exito">
+      <app-exito mensaje="Estrategia cambiada exitosamente"></app-exito>
+    </div>
+  }
+
+  @if (error()) {
+    <app-error [mensaje]="error"></app-error>
+  }
+
+  @if (estaCargando()) {
+    <app-cargando [mensaje]="'Cargando estrategias...'"></app-cargando>
+  }
+
+  @if (!estaCargando()) {
+    <div class="estrategia-activa-section">
+      <mat-card class="estrategia-activa-card" appearance="raised">
+        <div class="card-header">
+          <mat-icon class="active-icon">star</mat-icon>
+          <h2>Estrategia Activa</h2>
+        </div>
+        
+        @if (estrategiaActiva()) {
+          <div class="estrategia-activa-content">
+            <div class="strategy-name">{{ estrategiaActiva() }}</div>
+            <p class="strategy-description">Esta es la estrategia de puntuación que se está utilizando actualmente en el parque.</p>
+          </div>
+        } @else {
+          <div class="sin-estrategia">
+            <mat-icon>warning</mat-icon>
+            <p>No hay ninguna estrategia activa configurada</p>
+          </div>
+        }
+      </mat-card>
+    </div>
+
+    <div class="estrategias-disponibles-section">
+      <h2 class="section-title">Estrategias Disponibles</h2>
+      
+      @if (estrategias().length === 0) {
+        <app-vacio-mensaje mensaje="No hay estrategias disponibles"></app-vacio-mensaje>
+      } @else {
+        <div class="estrategias-grid">
+          @for (estrategia of estrategias(); track estrategia) {
+            <mat-card class="estrategia-card" [class.activa]="esEstrategiaActiva(estrategia)" appearance="outlined">
+              <div class="estrategia-header">
+                <div class="estrategia-info">
+                  <h3 class="estrategia-nombre">{{ estrategia }}</h3>
+                  @if (esEstrategiaActiva(estrategia)) {
+                    <div class="badge-activa">
+                      <mat-icon>check_circle</mat-icon>
+                      <span>Activa</span>
+                    </div>
+                  }
+                </div>
+              </div>
+
+              <div class="estrategia-actions">
+                @if (!esEstrategiaActiva(estrategia)) {
+                  <button mat-raised-button color="primary"(click)="cambiarEstrategia(estrategia)" [disabled]="estaCargando()">
+                    <mat-icon>swap_horiz</mat-icon>
+                    Activar
+                  </button>
+                } @else {
+                  <button mat-raised-button color="accent" disabled>
+                    <mat-icon>star</mat-icon>
+                    En uso
+                  </button>
+                }
+              </div>
+            </mat-card>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

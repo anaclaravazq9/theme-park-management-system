@@ -1,0 +1,20 @@
+<div class="podio-posicion" [ngClass]="clasesPosicion">
+  <div class="usuario-info">
+    @if(posicion === 1){
+      <div class="nombre-con-corona">
+        <h3>{{ usuario.nombre }} {{ usuario.apellido }}</h3>
+        <mat-icon class="corona-icono">workspace_premium</mat-icon>
+      </div>
+    } @else {
+      <h3>{{ usuario.nombre }} {{ usuario.apellido }}</h3>
+    }
+    <p class="email">{{ usuario.email }}</p>
+    <div class="puntos">
+      <mat-icon>star</mat-icon>
+      <span>{{ usuario.puntos }} pts</span>
+    </div>
+  </div>
+  <div class="pedestal" [ngClass]="clasePedestal">
+    <span>{{ posicion }}</span>
+  </div>
+</div>

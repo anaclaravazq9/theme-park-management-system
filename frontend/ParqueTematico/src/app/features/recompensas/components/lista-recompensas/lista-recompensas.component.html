@@ -1,0 +1,17 @@
+<div class="lista-recompensas-container">
+
+<mat-accordion>
+    @if(estaCargando()){
+      <app-cargando></app-cargando>
+    }
+    @if(error()){
+      <app-error [mensaje]="error"></app-error>
+    }
+    <app-card-recompensa
+      *ngFor="let recompensa of recompensas()"
+      [recompensa]="recompensa">
+    </app-card-recompensa>
+
+  </mat-accordion>
+</div>
+

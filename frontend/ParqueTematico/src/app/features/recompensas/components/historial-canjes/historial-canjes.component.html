@@ -1,0 +1,28 @@
+<div class="historial-container">
+  <div class="titulo-wrapper">
+  <app-titulo-page titulo="Historial de Canjes" 
+                   subtitulo="Revisá todas las recompensas que has canjeado hasta ahora" 
+                   icono="history">
+  </app-titulo-page>
+  </div>
+
+  @if(estaCargando()){
+    <app-cargando></app-cargando>
+  }
+
+  @if(error()){
+    <app-error [mensaje]="error"></app-error>
+  }
+
+  @if(!estaCargando() && canjes().length === 0){
+    <app-vacio-mensaje mensaje="No tienes canjes registrados aún." 
+                       subtitulo="Cuando canjees recompensas, aparecerán aquí.">
+    </app-vacio-mensaje>
+  }
+
+  @if(!estaCargando() && canjes().length > 0){
+    <app-tabla-generica [configuracion]="configuracionTabla"></app-tabla-generica>
+    
+    <app-resumen-estadisticas [estadisticas]="estadisticas"></app-resumen-estadisticas>
+  }
+</div>

@@ -1,0 +1,16 @@
+<div class="access-type-section">
+  <h3>Tipo de acceso</h3>
+  <mat-button-toggle-group 
+    [value]="esTicket" 
+    (change)="onTipoAccesoChange($event.value)"
+    class="access-toggle">
+    <mat-button-toggle [value]="true" class="toggle-option">
+      <mat-icon>confirmation_number</mat-icon>
+      <span>Ticket (QR)</span>
+    </mat-button-toggle>
+    <mat-button-toggle [value]="false" class="toggle-option">
+      <mat-icon>watch</mat-icon>
+      <span>Pulsera (GUID)</span>
+    </mat-button-toggle>
+  </mat-button-toggle-group>
+</div>

@@ -1,0 +1,199 @@
+.incidencias-panel {
+  margin-top: 2%;
+  border: 1px solid rgba(230, 126, 34, 0.3);
+  background: linear-gradient(135deg, #fff9f0 0%, #fff5e6 100%);
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  padding: 20px 24px;
+}
+
+.incidencias-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.card-header-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  user-select: none;
+  flex: 1;
+}
+
+.incidencias-titulo-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.incidencias-descripcion {
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.6);
+  margin: 0;
+  line-height: 1.5;
+  max-width: 600px;
+}
+
+.agregar-btn {
+  color: #e67e22 !important;
+  background-color: rgba(230, 126, 34, 0.1) !important;
+  transition: all 0.2s ease;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 16px !important;
+  border-radius: 20px !important;
+}
+
+.agregar-btn:hover {
+  background-color: rgba(230, 126, 34, 0.2) !important;
+  transform: scale(1.05);
+}
+
+.agregar-btn mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.agregar-texto {
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: none !important;
+}
+
+.incidencias-icon {
+  color: #e67e22;
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.incidencias-titulo {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+  color: #e67e22;
+}
+
+.incidencias-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.incidencia-item {
+  padding: 16px;
+  background: white;
+  border-left: 4px solid #e67e22;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.incidencia-item.mantenimiento-preventivo {
+  border-left-color: #3498db;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f8ff 100%);
+}
+
+.incidencia-item:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transform: translateX(4px);
+}
+
+.tipo-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.tipo-icon.incidencia-icon {
+  color: #e67e22;
+}
+
+.tipo-icon.mantenimiento-icon {
+  color: #3498db;
+}
+
+.incidencia-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.incidencia-nombre {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.incidencia-descripcion {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.7);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.incidencia-fechas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fecha-inicio,
+.fecha-fin,
+.fecha-indefinida {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #666;
+}
+
+.fecha-fin mat-icon,
+.fecha-indefinida mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.fecha-inicio mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: #e67e22;
+}
+
+.mantenimiento-preventivo .fecha-inicio mat-icon,
+.mantenimiento-preventivo .fecha-fin mat-icon {
+  color: #3498db;
+}
+
+.fecha-indefinida {
+  color: #e74c3c;
+  font-weight: 500;
+}
+
+.fecha-indefinida mat-icon {
+  color: #e74c3c;
+}
+
+.eliminar-btn {
+  color: #e74c3c;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.eliminar-btn:hover {
+  background-color: rgba(231, 76, 60, 0.1);
+}

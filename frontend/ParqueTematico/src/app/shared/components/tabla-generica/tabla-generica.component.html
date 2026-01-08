@@ -1,0 +1,50 @@
+<mat-card class="tabla-card" appearance="outlined">
+    <table mat-table [dataSource]="configuracion.datos" [class]="claseTabla">
+
+        @for (columna of configuracion.columnas; track obtenerCampoString(columna)) {
+        <ng-container [matColumnDef]="obtenerCampoString(columna)">
+            <th mat-header-cell *matHeaderCellDef>
+                @if (columna.icono) {
+                <mat-icon class="header-icon">{{ columna.icono }}</mat-icon>
+                }
+                {{ columna.titulo }}
+            </th>
+            <td mat-cell *matCellDef="let elemento" [class]="obtenerClaseCelda(elemento, columna)"
+                [ngClass]="obtenerColorCondicional(elemento, columna)">
+
+                @switch (columna.tipo) {
+                @case ('fecha') {
+                {{ obtenerValorComoFecha(elemento, columna.campo) | date:'dd/MM/yyyy HH:mm' }}
+                }
+                @case ('puntos') {
+                <mat-icon class="puntos-icon">
+                    {{ obtenerIconoPuntos(elemento, columna.campo) }}
+                </mat-icon>
+                {{ formatearPuntos(elemento, columna.campo) }}
+                }
+                @case ('numero') {
+                {{ obtenerValorComoNumero(elemento, columna.campo) | number }}
+                }
+                @case ('personalizado') {
+                @if (columna.template) {
+                <ng-container
+                    *ngTemplateOutlet="columna.template; context: { $implicit: elemento, valor: obtenerValor(elemento, columna.campo) }">
+                </ng-container>
+                } @else {
+                {{ obtenerValor(elemento, columna.campo) }}
+                }
+                }
+                @default {
+                {{ obtenerValor(elemento, columna.campo) }}
+                }
+                }
+            </td>
+        </ng-container>
+        }
+
+        <tr mat-header-row *matHeaderRowDef="columnasVisibles"></tr>
+        <tr mat-row *matRowDef="let fila; columns: columnasVisibles;"
+            [class]="configuracion.claseFilas || 'fila-generica'"
+            [class.hover-activo]="configuracion.mostrarHover !== false"></tr>
+    </table>
+</mat-card>

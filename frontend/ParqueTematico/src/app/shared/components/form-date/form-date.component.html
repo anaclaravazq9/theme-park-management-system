@@ -1,0 +1,16 @@
+@if(conHora){
+<mat-form-field appearance="outline" class="control">
+  <mat-label>{{label}}</mat-label>
+  <input matInput type="datetime-local" [(ngModel)]="value" (ngModelChange)="valueChange.emit($event)" [name]="name"
+    [required]="required">
+  <mat-icon matSuffix>event</mat-icon>
+</mat-form-field>
+} @else{
+<mat-form-field appearance="outline" class="control">
+  <mat-label>{{ label }}</mat-label>
+  <input matInput [matDatepicker]="picker" [(ngModel)]="value" (ngModelChange)="valueChange.emit($event)" [name]="name"
+    [required]="required" placeholder="dd/MM/yyyy" [readonly]="readonly">
+  <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+  <mat-datepicker #picker [startAt]="fechaHoraActual"></mat-datepicker>
+</mat-form-field>
+}
